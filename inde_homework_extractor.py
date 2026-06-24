@@ -188,12 +188,12 @@ class HomeworkExtractorApp:
         canvas.bind_all("<MouseWheel>", on_mouse_wheel)
 
         # ── Page content ──────────────────────────────────────────────────────
-        # "padding" is a shorthand dict so we can reuse the same padx on many widgets
-        padding = dict(padx=48)
+        # Shared horizontal page padding, reused on the cards below
+        page_padx = 48
 
         # Hero banner at the top of the page
         hero_frame = tk.Frame(inner_frame, bg=COLOR_HEADER)
-        hero_frame.pack(fill=tk.X, **padding, pady=(28, 0))
+        hero_frame.pack(fill=tk.X, padx=page_padx, pady=(28, 0))
         tk.Frame(hero_frame, bg=COLOR_BLUE, width=5).pack(side=tk.LEFT, fill=tk.Y)
         hero_content_frame = tk.Frame(hero_frame, bg=COLOR_HEADER)
         hero_content_frame.pack(side=tk.LEFT, padx=20, pady=18)
@@ -234,7 +234,7 @@ class HomeworkExtractorApp:
         for step_number, step_title, step_body_text in steps:
             card_frame = tk.Frame(inner_frame, bg=COLOR_CARD,
                                   highlightthickness=1, highlightbackground=COLOR_BORDER)
-            card_frame.pack(fill=tk.X, **padding, pady=(14, 0))
+            card_frame.pack(fill=tk.X, padx=page_padx, pady=(14, 0))
 
             # Blue numbered badge on the left edge of the card
             badge_frame = tk.Frame(card_frame, bg=COLOR_BLUE, width=48)
@@ -255,7 +255,7 @@ class HomeworkExtractorApp:
         # Column reference card: shows all 10 extracted columns and what they mean
         column_card = tk.Frame(inner_frame, bg=COLOR_CARD,
                                highlightthickness=1, highlightbackground=COLOR_BORDER)
-        column_card.pack(fill=tk.X, **padding, pady=(20, 0))
+        column_card.pack(fill=tk.X, padx=page_padx, pady=(20, 0))
 
         # Dark header row for the column reference card
         column_header_frame = tk.Frame(column_card, bg=COLOR_HEADER)
