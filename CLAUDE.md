@@ -54,6 +54,5 @@ The 10 output columns are fixed and ordered: Student Number, Course Code, Assign
 ## Gotchas
 
 - `extract_data` is both the toolbar button handler AND the pipeline — naming is overloaded.
-- There is a dead/orphaned docstring + word-wrap function body around lines 790–809 (no `def` header) — leftover code, not currently reachable.
-- The "nan"-cleanup loops in `save_excel`/`save_csv` reference columns `"Answer"`/`"Comments"`, but the actual column is named `"Answer Text"` — so the Answer cleanup is effectively a no-op (NaNs are already handled at extraction time via `clean_text`).
 - Status bar (`_build_statusbar`) is packed **before** the notebook intentionally so it stays pinned to the bottom.
+- The "nan"-cleanup loops in `save_excel`/`save_csv` iterate `("Answer Text", "Comments")`; NaNs are also already handled at extraction time via `clean_text`.

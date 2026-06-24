@@ -252,7 +252,7 @@ class HomeworkExtractorApp:
                      font=FONT_BODY, justify=tk.LEFT, anchor="w",
                      wraplength=900).pack(fill=tk.X, pady=(4, 0))
 
-        # Column reference card: shows all 14 extracted columns and what they mean
+        # Column reference card: shows all 10 extracted columns and what they mean
         column_card = tk.Frame(inner_frame, bg=COLOR_CARD,
                                highlightthickness=1, highlightbackground=COLOR_BORDER)
         column_card.pack(fill=tk.X, **padding, pady=(20, 0))
@@ -786,28 +786,6 @@ class HomeworkExtractorApp:
             return f"{match.group(1).upper()}-{match.group(2)}"
         return "INDE-210"
 
-
-        """Break a long string into multiple lines at a given character width."""
-        if not text or pd.isna(text):
-            return "", 1
-        text = str(text)
-        words = text.split()
-        lines = []
-        current_line = []
-        current_length = 0
-        for word in words:
-            if current_length + len(word) + 1 <= width:
-                current_line.append(word)
-                current_length += len(word) + 1
-            else:
-                if current_line:
-                    lines.append(" ".join(current_line))
-                current_line = [word]
-                current_length = len(word)
-        if current_line:
-            lines.append(" ".join(current_line))
-        return "\n".join(lines), len(lines) if lines else 1
-
     # ── Extraction ─────────────────────────────────────────────────────────────
 
     def find_header_row(self, dataframe):
@@ -962,11 +940,12 @@ class HomeworkExtractorApp:
                         skipped_info.append((file_basename, sheet_name, "no header row found"))
                         continue  # skip sheets with no recognizable header
 
-                    # Extract assignment name and instructions from above the header
+                    # Extract assignment name from above the header
+                    # (extract_assignment_info also returns instructions, which we don't use)
                     try:
-                        assignment, instructions = self.extract_assignment_info(dataframe, header_row_index)
+                        assignment, _ = self.extract_assignment_info(dataframe, header_row_index)
                     except Exception:
-                        assignment, instructions = "", ""
+                        assignment, _ = "", ""
 
                     # Question data starts two rows below the header row
                     data_start_row = header_row_index + 2
@@ -1180,7 +1159,7 @@ class HomeworkExtractorApp:
 
             dataframe = self.extracted_data.copy()
             # Replace "nan" strings in text columns with an empty string
-            for column_name in ("Answer", "Comments"):
+            for column_name in ("Answer Text", "Comments"):
                 if column_name in dataframe.columns:
                     dataframe[column_name] = (
                         dataframe[column_name].astype(str).replace("nan", "").fillna("")
@@ -1265,7 +1244,7 @@ class HomeworkExtractorApp:
 
             dataframe = self.extracted_data.copy()
             # Replace "nan" strings in text columns with an empty string
-            for column_name in ("Answer", "Comments"):
+            for column_name in ("Answer Text", "Comments"):
                 if column_name in dataframe.columns:
                     dataframe[column_name] = (
                         dataframe[column_name].astype(str).replace("nan", "").fillna("")
